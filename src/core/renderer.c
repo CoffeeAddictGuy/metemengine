@@ -40,7 +40,9 @@ void render_current_scene(Renderer *renderer) {
   if (curr->main_camera != NULL) {
     EndMode2D();
   }
-
+#ifdef DEBUG
+  profiler_data_view(metrics);
+#endif
   int fps = GetFPS();
   DrawText(TextFormat("%d", fps), 0, 0, 15, WHITE);
 }

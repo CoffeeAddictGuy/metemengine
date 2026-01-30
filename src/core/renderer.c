@@ -6,7 +6,7 @@
 #include <raylib.h>
 #include <stdbool.h>
 #include <stdint.h>
-#include <string.h>
+#include <stdio.h>
 
 Renderer renderer_create() {
   Renderer renderer = {0};

@@ -6,6 +6,7 @@
 #include "../scene/2d/scene.h"
 #include "../scene/2d/tile_map.h"
 #include "../ui/profiler.h"
+#include "../scene/2d/tile_map.h"
 #include <raylib.h>
 #include <stdio.h>
 

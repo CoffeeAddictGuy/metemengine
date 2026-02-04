@@ -37,6 +37,12 @@ void scene_init(Scene *scene) {
       scene->cameras[i].on_init(&scene->cameras[i]);
     }
   }
+
+  for (int i = 0; i < scene->camera_count; i++) {
+    if (scene->cameras[i].on_init) {
+      scene->cameras[i].on_init(&scene->cameras[i]);
+    }
+  }
 }
 
 void scene_update(Scene *scene, float dt) {
@@ -53,6 +59,12 @@ void scene_update(Scene *scene, float dt) {
   for (int i = 0; i < scene->character_count; i++) {
     if (scene->characters[i].base.on_update) {
       scene->characters[i].base.on_update(&scene->characters[i], dt);
+    }
+  }
+
+  for (int i = 0; i < scene->camera_count; i++) {
+    if (scene->cameras[i].on_update) {
+      scene->cameras[i].on_update(&scene->cameras[i], dt);
     }
   }
 

@@ -2,7 +2,6 @@
 #include "engine.h"
 #include "../scene/2d/tile_map.h"
 #include "../scene/2d/entity.h"
-#include <raylib.h>
 
 typedef struct Scene Scene;
 typedef struct MCamera2D MCamera2D;

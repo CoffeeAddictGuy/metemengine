@@ -37,6 +37,10 @@ void render_current_scene(Renderer *renderer) {
     render_entities(curr->map, curr);
   }
 
+  if (curr->character_count > 0) {
+    render_characters(curr->characters, curr->character_count);
+  }
+
   if (curr->main_camera != NULL) {
     EndMode2D();
   }
@@ -139,6 +143,12 @@ RendererItem make_render_item_from_character(Character2D *character) {
                      .y_sort = character->base.pos.y + character->size.y,
                      .type = CHARACTER_BODY};
   return item;
+}
+
+void render_characters(Character2D *characters, int characters_count) {
+  for (int i = 0; i < characters_count; i++) {
+    DrawRectangleV(characters[i].base.pos, characters[i].size, RED);
+  }
 }
 
 int comp(const void *a, const void *b) {

@@ -6,7 +6,8 @@
 #include <raylib.h>
 #include <stdbool.h>
 #include <stdint.h>
-#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 Renderer renderer_create() {
   Renderer renderer = {0};
@@ -145,10 +146,17 @@ RendererItem make_render_item_from_character(Character2D *character) {
   return item;
 }
 
-void render_characters(Character2D *characters, int characters_count) {
-  for (int i = 0; i < characters_count; i++) {
-    DrawRectangleV(characters[i].base.pos, characters[i].size, RED);
-  }
+RendererItem make_render_item_from_character(Character2D *character) {
+  Rectangle static_src =
+      (Rectangle){character->atlas_cord.x, character->atlas_cord.y,
+                  character->size.x, character->size.y};
+  RendererItem item =
+      (RendererItem){.pos = character->base.pos,
+                     .size = character->size,
+                     .src = static_src,
+                     .y_sort = character->base.pos.y + character->size.y,
+                     .type = CHARACTER_BODY};
+  return item;
 }
 
 int comp(const void *a, const void *b) {

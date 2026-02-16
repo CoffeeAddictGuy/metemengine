@@ -8,6 +8,7 @@
 
 static void scene1_init(Scene *scene) {
   scene->static_count = 0;
+  scene->static_count = 0;
   scene->character_count = 0;
   scene->camera_count = 0;
   Character2D player =

@@ -29,7 +29,6 @@ void engine_init() {
 }
 
 void engine_run() {
-  TraceLog(LOG_DEBUG, "Engine window size %f width and %f height", engine.window_size.x, engine.window_size.y);
   while (!WindowShouldClose() && engine.status == START) {
     engine.delta_time = GetFrameTime();
 #ifdef Debug

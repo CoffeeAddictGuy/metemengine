@@ -38,10 +38,6 @@ void render_current_scene(Renderer *renderer) {
     render_entities(curr->map, curr);
   }
 
-  if (curr->character_count > 0) {
-    render_characters(curr->characters, curr->character_count);
-  }
-
   if (curr->main_camera != NULL) {
     EndMode2D();
   }

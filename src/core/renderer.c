@@ -146,18 +146,6 @@ RendererItem make_render_item_from_character(Character2D *character) {
   return item;
 }
 
-RendererItem make_render_item_from_character(Character2D *character) {
-  Rectangle static_src =
-      (Rectangle){character->atlas_cord.x, character->atlas_cord.y,
-                  character->size.x, character->size.y};
-  RendererItem item =
-      (RendererItem){.pos = character->base.pos,
-                     .size = character->size,
-                     .src = static_src,
-                     .y_sort = character->base.pos.y + character->size.y,
-                     .type = CHARACTER_BODY};
-  return item;
-}
 
 int comp(const void *a, const void *b) {
   float a_y = ((RendererItem *)a)->pos.y + ((RendererItem *)a)->size.y;

@@ -6,6 +6,8 @@ float player_speed = 200.f;
 float player_default_speed = 200.f;
 float player_run_speed = 500.f;
 
+static Vector2 dest_point = (Vector2){.x = 500, .y = 600};
+
 void player_init(void *self) {
   Character2D *p = (Character2D *)self;
   p->base.pos.x = 0;
@@ -17,6 +19,19 @@ void player_init(void *self) {
 
 void player_update(void *self, float dt) {
   Character2D *player = self;
+
+  //test auto movement
+  // if (player->base.pos.y < dest_point.y) {
+  //   player->velocity.y = 1 * player_speed;
+  // } else {
+  //   player->velocity.y = -1 * player_speed;
+  // }
+
+  // if (player->base.pos.x < dest_point.x) {
+  //   player->velocity.x = 1 * player_speed;
+  // } else {
+  //   player->velocity.x = -1 * player_speed;
+  // }
 
   if (IsKeyDown(KEY_W)) {
     player->velocity.y = -1 * player_speed;
